@@ -1,0 +1,4 @@
+# Shared dependencies across challenges
+# Individual challenges may list additional deps in their CHALLENGE.md
+datasets>=2.0
+google-generativeai>=0.8

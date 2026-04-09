@@ -1,0 +1,100 @@
+{"id": "test_0000", "predicted_sql": "SELECT Attorneys.Name, COUNT(Cases.CaseID) FROM Attorneys JOIN Cases ON Attorneys.AttorneyID = Cases.AttorneyID GROUP BY Attorneys.Name;"}
+{"id": "test_0001", "predicted_sql": "SELECT MIN(amount) FROM claims JOIN pets ON claims.policyholder_id = pets.policyholder_id WHERE pets.pet_type = 'Dog';"}
+{"id": "test_0002", "predicted_sql": "SELECT SUM(amount) FROM budget JOIN regions ON budget.region_id = regions.id WHERE regions.name = 'RegionD' AND budget.department = 'Transportation';"}
+{"id": "test_0003", "predicted_sql": "SELECT cities.name, COUNT(recycling_centers.id) FROM cities JOIN recycling_centers ON cities.id = recycling_centers.city_id GROUP BY cities.name ORDER BY COUNT(recycling_centers.id) DESC LIMIT 5;"}
+{"id": "test_0004", "predicted_sql": "SELECT country, SUM(production) FROM seafood_production WHERE msc_certified = TRUE GROUP BY country HAVING SUM(production) > 10000;"}
+{"id": "test_0005", "predicted_sql": "SELECT COUNT(*) FROM vessel_performance WHERE country = 'Canada' AND arrived_date < '2021-04-01' AND speed > 15;"}
+{"id": "test_0006", "predicted_sql": "SELECT State, COUNT(*) FROM Patients WHERE Disease IN ('Influenza', 'Pneumonia') GROUP BY State;"}
+{"id": "test_0007", "predicted_sql": "SELECT VehicleId, AVG(SafetyRating) FROM SafetyTests GROUP BY VehicleId HAVING COUNT(*) >= 3;"}
+{"id": "test_0008", "predicted_sql": "SELECT process.process_name, SUM(CASE WHEN process.year = 2022 THEN co2.co2_amount ELSE 0 END) - SUM(CASE WHEN process.year = 2021 THEN co2.co2_amount ELSE 0 END) FROM process JOIN co2 ON process.process_id = co2.process_id GROUP BY process.process_name;"}
+{"id": "test_0009", "predicted_sql": "SELECT AthleteID, GameID, WellbeingScore - LAG(WellbeingScore) OVER (PARTITION BY AthleteID ORDER BY GameID) AS WellbeingDifference FROM AthleteWellbeing;"}
+{"id": "test_0010", "predicted_sql": "SELECT category, AVG(mass) FROM space_debris GROUP BY category;"}
+{"id": "test_0011", "predicted_sql": "SELECT SUM(consumption) FROM water_consumption_plants WHERE year = 2020;"}
+{"id": "test_0012", "predicted_sql": "SELECT MIN(launch_date) FROM space_missions WHERE launch_company != 'NASA';"}
+{"id": "test_0013", "predicted_sql": "SELECT COUNT(*) FROM pd_workshops WHERE workshop_date BETWEEN '2022-01-01' AND '2022-06-30';"}
+{"id": "test_0014", "predicted_sql": "SELECT team_name, COUNT(game_id) FROM teams JOIN games ON teams.team_id = games.team_id WHERE games.sport = 'Basketball' GROUP BY team_name;"}
+{"id": "test_0015", "predicted_sql": "DELETE FROM games WHERE sport = 'Soccer';"}
+{"id": "test_0016", "predicted_sql": "SELECT (SELECT COUNT(*) FROM chicago_prop) + (SELECT COUNT(*) FROM seattle_prop);"}
+{"id": "test_0017", "predicted_sql": "SELECT team_name FROM sports_teams WHERE team_id NOT IN (SELECT team_id FROM ticket_sales);"}
+{"id": "test_0018", "predicted_sql": "SELECT PlayerContinent, 100.0 * SUM(CASE WHEN Completion = true THEN 1 ELSE 0 END) / COUNT(*) FROM PlayerProgress WHERE GameName = 'Galactic Conquest' AND Level = 1 GROUP BY PlayerContinent;"}
+{"id": "test_0019", "predicted_sql": "SELECT DonationRegion FROM Donations GROUP BY DonationRegion HAVING SUM(DonationAmount) > (SELECT AVG(DonationAmount) FROM Donations) ORDER BY DonationRegion;"}
+{"id": "test_0020", "predicted_sql": "SELECT (SELECT amount FROM budget WHERE state = 'California' AND service = 'Education') - (SELECT amount FROM budget WHERE state = 'New York' AND service = 'Education');"}
+{"id": "test_0021", "predicted_sql": "SELECT AVG(price) FROM Menus WHERE restaurant_name = 'Green Garden' AND category = 'Vegan';"}
+{"id": "test_0022", "predicted_sql": "SELECT name FROM species JOIN species_research ON species.id = species_research.species_id WHERE year IN (2015, 2016) GROUP BY name HAVING COUNT(DISTINCT year) = 2;"}
+{"id": "test_0023", "predicted_sql": "SELECT MIN(Playtime) FROM Games WHERE GameType = 'VR' AND ReleaseCountry = 'Africa';"}
+{"id": "test_0024", "predicted_sql": "SELECT * FROM intelligence_operations WHERE location = 'Middle East and North Africa' AND start_date >= '2015-01-01' AND end_date <= '2020-12-31';"}
+{"id": "test_0025", "predicted_sql": "SELECT Genres.Genre, COUNT(Players.PlayerID), COUNT(DISTINCT Games.GameID) FROM Genres JOIN Games ON Genres.GenreID = Games.GenreID JOIN Players ON Games.GameID = Players.GameID GROUP BY Genres.Genre;"}
+{"id": "test_0026", "predicted_sql": "SELECT engineer_id, AVG(cost) FROM projects WHERE department = 'civil' GROUP BY engineer_id ORDER BY AVG(cost) DESC;"}
+{"id": "test_0027", "predicted_sql": "SELECT Urban_Farms.name FROM Urban_Farms JOIN Soil_Samples ON Urban_Farms.id = Soil_Samples.farm_id WHERE Urban_Farms.location = 'USA' ORDER BY Soil_Samples.organic_matter_percentage ASC LIMIT 1;"}
+{"id": "test_0028", "predicted_sql": "SELECT Name FROM Mines WHERE (1.0 * TotalProduction / TotalWorkers) > (SELECT AvgLaborProductivity FROM AverageScores);"}
+{"id": "test_0029", "predicted_sql": "SELECT\n  T1.country,\n  T1.region,\n  T2.subscription_type,\n  COUNT(subscribers.id)\nFROM (SELECT DISTINCT country, region FROM subscribers) AS T1\nCROSS JOIN (SELECT DISTINCT subscription_type FROM subscribers) AS T2\nLEFT JOIN subscribers ON T1.country = subscribers.country\n  AND T1.region = subscribers.region\n  AND T2.subscription_type = subscribers.subscription_type\nGROUP BY\n  T1.country,\n  T1.region,\n  T2.subscription_type;"}
+{"id": "test_0030", "predicted_sql": "SELECT subscriber_id, data_usage FROM mobile_subscribers WHERE region = 'Rural' ORDER BY data_usage DESC LIMIT 3;"}
+{"id": "test_0031", "predicted_sql": "SELECT category, COUNT(*) FROM renewable_energy GROUP BY category ORDER BY COUNT(*) DESC;"}
+{"id": "test_0032", "predicted_sql": "SELECT SUM(in_circulation) FROM digital_assets WHERE circulation_date <= '2022-03-01';"}
+{"id": "test_0033", "predicted_sql": "SELECT COUNT(*) FROM public_schools WHERE location = 'TX' AND avg_teacher_age > 45;"}
+{"id": "test_0034", "predicted_sql": "SELECT MIN(publications) FROM students WHERE program = 'Engineering';"}
+{"id": "test_0035", "predicted_sql": "SELECT COUNT(*) FROM user WHERE region = 'asia';"}
+{"id": "test_0036", "predicted_sql": "SELECT SUM(num_artworks) FROM art_donations WHERE donor_gender = 'Female' AND donation_year >= (strftime('%Y', 'now') - 10);"}
+{"id": "test_0037", "predicted_sql": "SELECT DISTINCT\n  investors.name\nFROM investors\nJOIN investments\n  ON investors.id = investments.investor_id\nJOIN startups\n  ON investments.startup_id = startups.id\nWHERE\n  startups.founder = 'Person of Color';"}
+{"id": "test_0038", "predicted_sql": "SELECT DISTINCT SupplierID FROM Products WHERE Price > (SELECT AVG(Price) FROM Products);"}
+{"id": "test_0039", "predicted_sql": "SELECT COUNT(DISTINCT RuralClinics.ClinicID), COUNT(HealthcareProfessionals.ProfessionalID) FROM RuralClinics JOIN HealthcareProfessionals ON RuralClinics.ClinicID = HealthcareProfessionals.ClinicID WHERE RuralClinics.State = 'TX';"}
+{"id": "test_0040", "predicted_sql": "SELECT SUM(energy_consumption) FROM plant_energy_consumption WHERE plant_name IN ('manufacturing', 'logistics');"}
+{"id": "test_0041", "predicted_sql": "UPDATE precedents SET court = 'Supreme Court' WHERE precedent_name = 'Brown v. Board of Education';"}
+{"id": "test_0042", "predicted_sql": "SELECT AVG(sales_amount) FROM accessories_sales WHERE product_category = 'Women''s Accessories' AND geography = 'Germany' AND half_year = 1 AND year = 2020;"}
+{"id": "test_0043", "predicted_sql": "SELECT destination, SUM(sustainable_practice) FROM sustainability_practices GROUP BY destination ORDER BY SUM(sustainable_practice) DESC LIMIT 2;"}
+{"id": "test_0044", "predicted_sql": "SELECT SUM(donation_amount) FROM donors WHERE donation_year = 2020;"}
+{"id": "test_0045", "predicted_sql": "SELECT COUNT(*) FROM Artifacts JOIN ExcavationSites ON Artifacts.site_id = ExcavationSites.site_id WHERE ExcavationSites.site_name = 'Troy' AND Artifacts.discovered_year = 2019;"}
+{"id": "test_0046", "predicted_sql": "SELECT MAX(donation_amount), MIN(donation_amount) FROM Donations WHERE donor_location = 'South America';"}
+{"id": "test_0047", "predicted_sql": "SELECT city FROM houses GROUP BY city HAVING MIN(eco_friendly) = 1;"}
+{"id": "test_0048", "predicted_sql": "SELECT AVG(amount) FROM donations JOIN donors ON donations.donor_id = donors.id WHERE donors.ethnicity = 'Asian';"}
+{"id": "test_0049", "predicted_sql": "SELECT MAX(TotalBeds) FROM Hospitals WHERE State = 'California';"}
+{"id": "test_0050", "predicted_sql": "SELECT COUNT(DISTINCT student_id) FROM science_accommodations WHERE semester = 'fall 2021' AND student_id NOT IN (SELECT student_id FROM mathematics_accommodations WHERE semester = 'fall 2021');"}
+{"id": "test_0051", "predicted_sql": "SELECT COUNT(*) FROM songs JOIN artists ON songs.artist_id = artists.artist_id WHERE artists.gender = 'Female' AND songs.genre = 'Pop' AND songs.release_year < 2010;"}
+{"id": "test_0052", "predicted_sql": "SELECT AVG(budget) FROM ai_projects WHERE location = 'Africa';"}
+{"id": "test_0053", "predicted_sql": "SELECT state, COUNT(*) FROM employees WHERE industry = 'Mining' GROUP BY state;"}
+{"id": "test_0054", "predicted_sql": "SELECT SUM(biomass.biomass) FROM biomass JOIN species ON biomass.species_id = species.species_id JOIN region ON biomass.region_id = region.region_id WHERE species.species_name = 'Fish species C' AND region.region_name = 'Indian Ocean';"}
+{"id": "test_0055", "predicted_sql": "SELECT COUNT(*) FROM solar_plants WHERE country = 'South Africa';"}
+{"id": "test_0056", "predicted_sql": "SELECT continent, AVG(visitors), (SELECT SUM(visitors) FROM global_tourism) FROM global_tourism GROUP BY continent;"}
+{"id": "test_0057", "predicted_sql": "SELECT SUM(manufacturing_cost) FROM Spacecrafts WHERE launch_date < '2015-01-01';"}
+{"id": "test_0058", "predicted_sql": "SELECT SUM(num_animals) FROM animal_habitats;"}
+{"id": "test_0059", "predicted_sql": "SELECT DISTINCT economic_diversification.initiative_name FROM economic_diversification JOIN community_development ON economic_diversification.funding_org = community_development.funding_org WHERE economic_diversification.initiative_name != community_development.initiative_name;"}
+{"id": "test_0060", "predicted_sql": "SELECT SUM(waste) FROM (SELECT waste FROM CircularEconomy ORDER BY waste DESC LIMIT 3);"}
+{"id": "test_0061", "predicted_sql": "SELECT country, COUNT(*) FROM heritage_sites GROUP BY country ORDER BY COUNT(*) DESC;"}
+{"id": "test_0062", "predicted_sql": "SELECT name FROM customers WHERE country IN ('USA', 'Canada') GROUP BY name HAVING COUNT(DISTINCT country) = 2;"}
+{"id": "test_0063", "predicted_sql": "SELECT HeritageSites.Name, COUNT(ArtPieces.ArtPieceID) FROM HeritageSites JOIN ArtPieces ON HeritageSites.ArtPieceID = ArtPieces.ArtPieceID WHERE ArtPieces.Type = 'Traditional' GROUP BY HeritageSites.Name ORDER BY AVG(ArtPieces.Value) DESC;"}
+{"id": "test_0064", "predicted_sql": "UPDATE teams SET city = 'New York City' WHERE name = 'New York Yankees';"}
+{"id": "test_0065", "predicted_sql": "SELECT country FROM africa_carbon_pricing WHERE price < (SELECT AVG(price) FROM africa_carbon_pricing);"}
+{"id": "test_0066", "predicted_sql": "SELECT MIN(funding) FROM investments JOIN startups ON investments.startup_id = startups.id WHERE startups.industry = 'AI';"}
+{"id": "test_0067", "predicted_sql": "SELECT COUNT(*) FROM lunar_craters WHERE diameter_km > 20;"}
+{"id": "test_0068", "predicted_sql": "SELECT resources.region, SUM(depletions.quantity) FROM resources JOIN depletions ON resources.id = depletions.resource_id WHERE depletions.year >= 2017 GROUP BY resources.region;"}
+{"id": "test_0069", "predicted_sql": "SELECT Country FROM Halal_Cosmetics GROUP BY Country ORDER BY AVG(RetailPrice) DESC LIMIT 1;"}
+{"id": "test_0070", "predicted_sql": "SELECT AVG(rating) FROM Movies WHERE user_country = 'USA';"}
+{"id": "test_0071", "predicted_sql": "SELECT SUM(Amount) FROM Assets JOIN FinancialInstitutions ON Assets.InstitutionID = FinancialInstitutions.InstitutionID WHERE FinancialInstitutions.ShariahCompliant = 1 AND FinancialInstitutions.SociallyResponsible = 1;"}
+{"id": "test_0072", "predicted_sql": "SELECT conservation_efforts.description FROM conservation_efforts JOIN marine_species ON conservation_efforts.species_id = marine_species.id WHERE marine_species.conservation_status = 'Endangered' AND marine_species.region = 'Atlantic';"}
+{"id": "test_0073", "predicted_sql": "SELECT COUNT(*) FROM events JOIN venues ON events.venue_id = venues.id WHERE venues.region = 'NYC' AND events.year = 2020;"}
+{"id": "test_0074", "predicted_sql": "SELECT\n  100.0 * COUNT(DISTINCT CASE WHEN products.is_natural = TRUE THEN products.product_id END) / COUNT(DISTINCT products.product_id)\nFROM products\nJOIN sales\n  ON products.product_id = sales.product_id\nWHERE\n  sales.country = 'AU' AND products.is_gluten_free = TRUE;"}
+{"id": "test_0075", "predicted_sql": "SELECT country, COUNT(*) FROM eu_buildings WHERE type = 'green' AND construction_year >= 2019 GROUP BY country;"}
+{"id": "test_0076", "predicted_sql": "SELECT SUM(price) FROM ArtSales WHERE painting_style = 'Pop Art' AND sale_location = 'New York' AND sale_date >= '2017-01-01';"}
+{"id": "test_0077", "predicted_sql": "SELECT founding_year, COUNT(*) FROM company WHERE industry = 'Tech' AND founder_race != 'White' GROUP BY founding_year;"}
+{"id": "test_0078", "predicted_sql": "SELECT SUM(brand_materials.quantity) FROM brand_materials JOIN brands ON brand_materials.brand_id = brands.brand_id JOIN materials ON brand_materials.material_id = materials.material_id WHERE brands.region = 'Asia-Pacific' AND materials.is_sustainable = TRUE;"}
+{"id": "test_0079", "predicted_sql": "SELECT year, SUM(incidents) FROM safety WHERE dept = 'Research' GROUP BY year;"}
+{"id": "test_0080", "predicted_sql": "SELECT (SELECT AVG(response_time) FROM emergencies WHERE type = 'Fire') - (SELECT AVG(response_time) FROM emergencies WHERE type = 'Medical');"}
+{"id": "test_0081", "predicted_sql": "SELECT policyholders.name, SUM(claims.claim_amount) FROM policyholders JOIN policies ON policyholders.id = policies.policyholder_id JOIN claims ON policies.id = claims.policy_id WHERE policyholders.state = 'CA' GROUP BY policyholders.name ORDER BY SUM(claims.claim_amount) DESC LIMIT 5;"}
+{"id": "test_0082", "predicted_sql": "SELECT country, SUM(amount) FROM climate_finance WHERE sector = 'mitigation' GROUP BY country ORDER BY SUM(amount) DESC;"}
+{"id": "test_0083", "predicted_sql": "SELECT\n  MiningOperations.MineName\nFROM MiningOperations\nJOIN EnvironmentalImpact\n  ON MiningOperations.OperationID = EnvironmentalImpact.OperationID\nWHERE\n  MiningOperations.Country = 'Australia' AND EnvironmentalImpact.CO2Emissions > 5000;"}
+{"id": "test_0084", "predicted_sql": "SELECT AVG(CASE WHEN Platform = 'PC' THEN AvgTime END) - AVG(CASE WHEN Platform = 'Console' THEN AvgTime END) FROM TimeOnPlatform;"}
+{"id": "test_0085", "predicted_sql": "SELECT crop, SUM(yield_per_acre), AVG(yield_per_acre) FROM Farm WHERE region = 'Southern' GROUP BY crop ORDER BY SUM(yield_per_acre) DESC;"}
+{"id": "test_0086", "predicted_sql": "UPDATE mobile_subscribers SET community_representation = 'Native Hawaiian or Other Pacific Islander' WHERE subscriber_id = 5;"}
+{"id": "test_0087", "predicted_sql": "SELECT disease, COUNT(*) FROM chronic_disease WHERE race = 'Native American' GROUP BY disease ORDER BY COUNT(*) DESC LIMIT 1;"}
+{"id": "test_0088", "predicted_sql": "SELECT SUM(amount) FROM funding JOIN organizations ON funding.org_id = organizations.org_id WHERE organizations.industry = 'ethical AI' AND funding.funding_year >= 2018;"}
+{"id": "test_0089", "predicted_sql": "INSERT INTO Paintings (PaintingID, Title, ArtistID, YearCreated) VALUES (1, 'The Starry Night Over the Rhone', (SELECT ArtistID FROM Artists WHERE Name = 'Vincent van Gogh'), 1888);"}
+{"id": "test_0090", "predicted_sql": "SELECT age FROM healthcare_workers WHERE location = 'Canada' GROUP BY age ORDER BY COUNT(*) DESC LIMIT 1;"}
+{"id": "test_0091", "predicted_sql": "SELECT Name, Game, Score FROM Players WHERE Score > (SELECT AVG(Score) FROM Players WHERE Game = 'GameA') OR Score > (SELECT AVG(Score) FROM Players WHERE Game = 'GameB');"}
+{"id": "test_0092", "predicted_sql": "SELECT FashionTrends.trend, CustomerSizes.size, CustomerSizes.percentage FROM FashionTrends JOIN CustomerSizes ON FashionTrends.country = CustomerSizes.country WHERE FashionTrends.country IN ('USA', 'Canada');"}
+{"id": "test_0093", "predicted_sql": "SELECT strains.name FROM strains JOIN dispensaries ON strains.dispensary_id = dispensaries.id JOIN state_cannabis_regulations ON dispensaries.state = state_cannabis_regulations.state WHERE state_cannabis_regulations.medical_use = TRUE;"}
+{"id": "test_0094", "predicted_sql": "SELECT program, COUNT(athlete_id), MAX(age) FROM athletes GROUP BY program;"}
+{"id": "test_0095", "predicted_sql": "SELECT SUM(Production_Rate) FROM GH_Well WHERE Well_ID NOT IN (SELECT Well_ID FROM Well_Status);"}
+{"id": "test_0096", "predicted_sql": "SELECT category, COUNT(*) FROM news_reporting GROUP BY category;"}
+{"id": "test_0097", "predicted_sql": "SELECT departments.name, COUNT(publications.id) * 1.0 / COUNT(DISTINCT faculty.id) FROM departments JOIN faculty ON departments.id = faculty.department_id LEFT JOIN publications ON faculty.id = publications.faculty_id GROUP BY departments.name;"}
+{"id": "test_0098", "predicted_sql": "SELECT year, budget FROM infra_projects WHERE region = 'Africa' AND project LIKE '%rural%' ORDER BY budget DESC LIMIT 1;"}
+{"id": "test_0099", "predicted_sql": "SELECT name, SUM(depth) FROM marine_species_pacific WHERE basin = 'Pacific' GROUP BY name;"}

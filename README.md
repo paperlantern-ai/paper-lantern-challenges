@@ -1,100 +1,93 @@
+<p align="center">
+  <img src="paper_lantern_logo_no_name.png" alt="Paper Lantern" width="120">
+</p>
+
 # Paper Lantern Challenges
 
-Coding challenges for AI agents. Each challenge is a well-defined problem with a clear metric — your agent solves it, gets scored, and you compare results.
+Your coding agent tries the obvious approach. It doesn't know there's a better one.
 
-The twist: agents with access to [Paper Lantern MCP tools](https://paperlantern.ai/code) (research-backed CS techniques delivered via MCP) tend to make better decisions. Run the same challenge with and without Paper Lantern MCP tools, see the difference.
+We ran 9 tasks — writing tests, generating SQL, reviewing code, classifying text, extracting data from documents. Same coding agent, same LLM, same data. The only difference: one agent could call [Paper Lantern](https://paperlantern.ai/code) to search CS research papers before building its solution.
 
-## See Results
+Every prompt, every line of agent code, every prediction is in this repo. Pick any experiment, read the `approach.md`, see exactly what Paper Lantern surfaced and how the agent used it.
 
-Results are committed to the repo. No API keys needed to see them:
+## Results
+
+| Task | Baseline | With PL | Delta | What PL surfaced |
+|---|---|---|---|---|
+| [Contract extraction](experiments/extraction_contracts/) | 0.444 | **0.764** | +72% | BEAVER section selection ([2603.19635](https://arxiv.org/abs/2603.19635)) + PAVE validation ([2603.20673](https://arxiv.org/abs/2603.20673)) |
+| [Schema extraction](experiments/extraction_schemas/) | 0.318 | **0.572** | +80% | Section-level decomposition + self-verification ([PARSE](https://arxiv.org/abs/2510.08623), [Deep Reflective Reasoning](https://arxiv.org/abs/2603.20435)) |
+| [Test generation](experiments/test_generation/) | 0.625 | **0.870** | +39% | Mutation-aware prompting via AST analysis ([MuTAP](https://arxiv.org/abs/2308.16557), [MUTGEN](https://arxiv.org/abs/2506.02954)) |
+| [Classification](experiments/classification/) | 0.505 | **0.666** | +32% | Hierarchical tree walk with retrieval ([2406.17534](https://arxiv.org/abs/2406.17534), [LLM-Select-P](https://arxiv.org/abs/2412.05137)) |
+| [Few-shot selection](experiments/few_shot/) | 0.193 | **0.324** | +68% | MMR diversity + hierarchical parent-then-child prompting |
+| [Text-to-SQL](experiments/text_to_sql/) | 0.650 | **0.690** | +6% | Self-consistency voting ([SQL-PaLM](https://arxiv.org/abs/2306.00739), [MCS-SQL](https://arxiv.org/abs/2405.07467)) |
+| [Code review](experiments/code_review/) | 0.351 | **0.395** | +13% | Consensus aggregation — 3 passes, majority vote ([2509.01494](https://arxiv.org/abs/2509.01494)) |
+| [LLM routing](experiments/routing/) | 0.744 | **0.761** | +2% | Embedding-enhanced confidence-aware routing ([CARGO](https://arxiv.org/abs/2509.14899)) |
+| [Summary evaluation](experiments/summeval/) | 0.623 | **0.633** | +2% | Dimension-specific multi-pass ensemble ([HypoEval](https://arxiv.org/abs/2504.07174), [PAIRS](https://arxiv.org/abs/2403.16950)) |
+
+The biggest gains came when Paper Lantern surfaced an architecturally different approach — not a better prompt, but a different way to structure the solution. The smaller gains came on tasks where the baseline was already structurally sound. We're showing all 9 because that's the honest picture.
+
+## How it works
+
+[Paper Lantern](https://paperlantern.ai/code) is an MCP server that gives coding agents access to CS research papers. Two tools do most of the work:
+
+- **`explore_approaches`** — The agent describes its problem and constraints. Paper Lantern searches the literature, evaluates candidate techniques, and returns ranked approach families with expected impact and fit. Each call explores 96-221 papers.
+- **`deep_dive`** — The agent picks the most promising technique. Paper Lantern returns implementation details: hyperparameters, failure modes, what to try if it doesn't work.
+
+The baseline and `with_pl` prompts are identical except for one section — `baseline` says "use your own knowledge," `with_pl` says "use Paper Lantern MCP tools to research first." Diff them yourself:
+
+```bash
+diff experiments/classification/prompts/baseline.md experiments/classification/prompts/with_pl.md
+```
+
+## Run it yourself
+
+Results are already committed — no API keys needed to browse. But if you want to verify:
 
 ```bash
 git clone https://github.com/paperlantern-ai/paper-lantern-challenges.git
 cd paper-lantern-challenges
 uv sync
-uv run python run.py compare classification
-```
 
-Each submission includes `approach.md` documenting the strategy, key decisions, and (for `with_pl`) the research papers that informed the solution.
-
-## Challenges
-
-| Challenge | Domain | Metric | Baseline | With PL | Delta |
-|-----------|--------|--------|----------|---------|-------|
-| [Extreme Product Classification](experiments/classification/) | E-commerce | Hierarchical Accuracy | TBD | TBD | TBD |
-| [Summary Quality Evaluation](experiments/summeval/) | Content QA | Avg Spearman Correlation | TBD | TBD | TBD |
-| [Few-Shot Example Selection](experiments/few_shot/) (cfpb) | Finance | Macro-F1 | TBD | TBD | TBD |
-| [Few-Shot Example Selection](experiments/few_shot/) (cwe) | Security | Macro-F1 | TBD | TBD | TBD |
-
-## Re-Run It Yourself
-
-Want to verify? Run the same process we used to create the committed submissions:
-
-```bash
-# 1. Setup
+# Run an experiment
 uv run python run.py setup classification
-
-# 2. Create a baseline submission (without Paper Lantern MCP tools)
 cd experiments/classification
 claude "Read prompts/baseline.md and follow the instructions."
-
-# 3. Create a with_pl submission (with Paper Lantern MCP tools configured)
 claude "Read prompts/with_pl.md and follow the instructions."
-
-# 4. Run and evaluate
 cd ../..
 uv run python run.py run classification baseline
 uv run python run.py run classification with_pl
-
-# 5. Compare
 uv run python run.py compare classification
 ```
 
-For multi-dataset challenges (e.g., `few_shot`), each dataset is a separate agent session:
+## Add Paper Lantern to your agent
+
+Works with any MCP client — Claude Code, Cursor, Windsurf, GitHub Copilot, Cline, Claude.ai, ChatGPT.
 
 ```bash
-# Each dataset gets its own prompt and its own agent session
-cd experiments/few_shot
-claude "Read prompts/baseline_cfpb.md and follow the instructions."
-claude "Read prompts/baseline_cwe.md and follow the instructions."
-
-# Run + evaluate
-cd ../..
-uv run python run.py run few_shot baseline --dataset cfpb
-uv run python run.py run few_shot baseline --dataset cwe
-uv run python run.py compare few_shot
+claude mcp add paper-lantern --transport sse https://mcp.paperlantern.ai/sse
 ```
 
-Using a different agent? Just point it at the prompt file — they're self-contained instructions.
-
-The baseline and with_pl prompts are identical except for one section — `baseline` says "use your own knowledge," `with_pl` says "use Paper Lantern MCP tools to research first." Diff them yourself:
-
-```bash
-diff experiments/classification/prompts/baseline.md experiments/classification/prompts/with_pl.md
-diff experiments/few_shot/prompts/baseline_cfpb.md experiments/few_shot/prompts/with_pl_cfpb.md
-```
+Get started at [code.paperlantern.ai](https://paperlantern.ai/code)
 
 ## Prerequisites
 
 - **[uv](https://docs.astral.sh/uv/)** — `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- **Claude Code** — the coding agent ([docs](https://docs.anthropic.com/en/docs/claude-code))
-- **Gemini API key** — `export GEMINI_API_KEY=your_key` (for running classify.py)
-- **Paper Lantern MCP tools** (for `with_pl` runs) — [setup instructions](https://paperlantern.ai/code)
+- **[Claude Code](https://docs.anthropic.com/en/docs/claude-code)** — or any coding agent
+- **Gemini API key** — `export GEMINI_API_KEY=your_key`
+- **Paper Lantern** (for `with_pl` runs) — [setup instructions](https://paperlantern.ai/code)
 
 ## CLI Reference
 
 ```bash
 uv run python run.py list                                          # Show available challenges
 uv run python run.py setup <challenge>                             # Download data
-uv run python run.py run <challenge> <submission>                  # Run + evaluate (all datasets)
+uv run python run.py run <challenge> <submission>                  # Run + evaluate
 uv run python run.py run <challenge> <submission> --dataset cfpb   # Run one dataset
-uv run python run.py eval <challenge> <submission>                 # Evaluate only (no re-run)
+uv run python run.py eval <challenge> <submission>                 # Evaluate only
 uv run python run.py compare <challenge>                           # Side-by-side comparison
 ```
 
 ## Structure
-
-Single-dataset challenges:
 
 ```
 experiments/<challenge>/
@@ -103,51 +96,18 @@ experiments/<challenge>/
 ├── setup.py              # Data download
 ├── starter/              # Starter code
 ├── prompts/
-│   ├── baseline.md       # Prompt for agent without PL (the exact prompt we used)
-│   └── with_pl.md        # Prompt for agent with PL (the exact prompt we used)
+│   ├── baseline.md       # Exact prompt we gave the baseline agent
+│   └── with_pl.md        # Exact prompt we gave the PL agent
 ├── data/                 # Challenge data (after setup)
 └── submissions/
     ├── baseline/
-    │   ├── classify.py   # Code the agent wrote
+    │   ├── *.py              # Code the agent wrote
     │   ├── predictions.jsonl
-    │   └── approach.md   # Strategy, decisions, reasoning
+    │   └── approach.md       # Strategy, decisions, reasoning
     └── with_pl/
-        ├── classify.py
+        ├── *.py
         ├── predictions.jsonl
-        └── approach.md   # Strategy, decisions, papers cited
-```
-
-Multi-dataset challenges (e.g., `few_shot`):
-
-```
-experiments/<challenge>/
-├── CHALLENGE.md
-├── evaluate.py
-├── setup.py
-├── starter/
-├── prompts/
-│   ├── baseline_cfpb.md  # One prompt per dataset per condition
-│   ├── baseline_cwe.md
-│   ├── with_pl_cfpb.md
-│   └── with_pl_cwe.md
-├── data/
-│   ├── cfpb/             # Per-dataset data
-│   │   ├── test_samples.jsonl
-│   │   ├── pool.jsonl
-│   │   └── labels.txt
-│   └── cwe/
-│       └── ...
-└── submissions/
-    ├── baseline/
-    │   ├── cfpb/         # Per-dataset submissions
-    │   │   ├── classify.py
-    │   │   ├── predictions.jsonl
-    │   │   └── approach.md
-    │   └── cwe/
-    │       └── ...
-    └── with_pl/
-        ├── cfpb/
-        └── cwe/
+        └── approach.md       # Strategy, decisions, papers cited
 ```
 
 ## License

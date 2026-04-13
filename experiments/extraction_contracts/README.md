@@ -1,15 +1,15 @@
-# Contract clause extraction — F1 0.444 → 0.764 (+72%)
+# Document extraction — F1 0.444 → 0.764 (+72%)
 
-**Two failure modes. One prompt can't fix both. Two stages can — one per.**
+A pattern for long-document extraction, demonstrated on contracts. The same shape applies to any task where (a) evidence is scattered across a long document and (b) many target fields legitimately don't exist.
 
-## The task has two hard properties
+## The two hard properties
 
-Extract 20 clause types from 50 commercial contracts ([CUAD](https://www.atticusprojectai.org/cuad/)), ~12K tokens of dense legalese each. Two properties drive everything that follows:
+Long-document extraction tasks tend to share two properties that break single-prompt solutions:
 
 - **Evidence is scattered** across sections of a long document.
-- **~52% of pairs are impossible** — the clause isn't there at all. False positives cost you as much as misses.
+- **Many queries are impossible** — the target field isn't there at all. False positives cost as much as misses.
 
-Published LLM baselines on CUAD top out at **F1 0.39–0.48**. The baseline agent here hit **0.444** — right in that band.
+The instance here: extract 20 clause types from 50 commercial contracts ([CUAD](https://www.atticusprojectai.org/cuad/)), ~12K tokens of dense legalese each, with ~52% of clause-contract pairs impossible. Published LLM baselines on CUAD top out at **F1 0.39–0.48**. The baseline agent here hit **0.444** — right in that band.
 
 ## Baseline: one prompt, three jobs
 
@@ -23,24 +23,26 @@ prompt = build_prompt(
 answer = gemini.generate(prompt)
 ```
 
-One call, three hard jobs: **locate** the right section in 12K tokens, **decide** whether the clause exists, **copy** the span verbatim. Prompt tweaks move this a few points. They can't get you to 0.76 because the prompt has no dedicated mechanism for either failure mode. ([baseline/extract.py](submissions/baseline/extract.py))
+One call, three hard jobs: **locate** the right section in a long document, **decide** whether the target field exists, **copy** the span verbatim. Prompt tweaks move this a few points. They can't get you to 0.76 because the prompt has no dedicated mechanism for either failure mode. ([baseline/extract.py](submissions/baseline/extract.py))
 
 ## The reframe
 
 If the task has two orthogonal failure modes, the fix is two stages — one per.
 
 - Scattered evidence → **retrieve before you generate.**
-- 52% impossible → **validate after you generate.**
+- High impossible rate → **validate after you generate.**
 
 Both are already in the literature. The agent found them in one `explore_approaches` call:
 
 - **BEAVER** ([2603.19635](https://arxiv.org/abs/2603.19635)) — structure-aware section *selection* before generation. `score = 0.6·cosine + 0.4·lexical_ITF`. Attacks scatter.
-- **PAVE** ([2603.20673](https://arxiv.org/abs/2603.20673)) — premise-aware *validation* after generation. A second LLM call asks one question: does this draft actually match the target clause type? Attacks false positives.
+- **PAVE** ([2603.20673](https://arxiv.org/abs/2603.20673)) — premise-aware *validation* after generation. A second LLM call asks one question: does this draft actually match the target field? Attacks false positives.
+
+Both papers were published in **March 2026** — weeks before this experiment. Neither exists in any model's training data.
 
 ## The pipeline
 
 ```
-contract
+document
    │
    ▼
 [1] structure-aware section split ─────────────┐

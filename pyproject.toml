@@ -1,0 +1,14 @@
+[project]
+name = "paper-lantern-challenges"
+version = "0.1.0"
+description = "Coding challenges for AI agents — with and without Paper Lantern MCP tools"
+requires-python = ">=3.10"
+dependencies = [
+    "datasets>=2.0",
+    "google-genai>=1.0",
+    "scipy>=1.10",
+    "Pillow>=10.0",
+    "sentence-transformers>=5.3.0",
+    "python-dotenv>=1.2.2",
+    "pymupdf>=1.27.2.2",
+]

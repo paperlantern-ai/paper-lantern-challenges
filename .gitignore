@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+
+# Environment
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (downloaded by setup scripts)
+experiments/*/data/
+experiments/*/.eval/
+
+# Cache
+.cache/
+*.db
+*.npy
+
+# Claude Code project settings
+.claude/
